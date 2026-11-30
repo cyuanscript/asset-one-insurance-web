@@ -1,7 +1,11 @@
 ---
 /**
  * /services/life-insurance/ — kept short on purpose:
- * hero → basics → coverage (cards + comparison) → riders → Let's talk → FAQ.
+ * hero → basics (one paragraph + checklist) → coverage (cards + comparison)
+ * → Learn more (card to the Insights article) → Let's talk → FAQ.
+ * The full basics, the riders and the explainer FAQs (IUL vs. the market,
+ * tax on the death benefit, using cash value) moved to that article:
+ * src/content/news/{en,zh}/life-insurance-basics.md.
  * The How we work steps moved to /our-process/ (Life tab). Advanced
  * planning (BusinessPlanning.astro, copy in `business`) is archived: still
  * in the repo, not on the page. So is Where it fits (WhereItFits.astro,
@@ -15,7 +19,7 @@ import PageHero from '../PageHero.astro';
 import Products from '../Products.astro';
 import Basics from '../service/Basics.astro';
 import TypeCards from '../service/TypeCards.astro';
-import FeatureGrid from '../service/FeatureGrid.astro';
+import GuideCard from '../service/GuideCard.astro';
 import Faq from '../service/Faq.astro';
 import ClosingCta from '../service/ClosingCta.astro';
 import Disclosures from '../service/Disclosures.astro';
@@ -42,7 +46,7 @@ const t = lifeInsurance[locale];
     />
     <Basics t={t.basics} />
     <TypeCards locale={locale} t={t.types} compare={t.compare} compareIds={['term', 'whole', 'iul']} />
-    <FeatureGrid t={t.riders} />
+    <GuideCard locale={locale} t={t.guide} />
     <ClosingCta locale={locale} t={t.cta} photo="processConsult" />
     <Faq t={t.faq} />
     <Products

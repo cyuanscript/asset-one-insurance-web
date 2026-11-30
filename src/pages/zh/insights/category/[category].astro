@@ -1,0 +1,13 @@
+---
+import NewsIndexPage from '../../../../components/news/NewsIndexPage.astro';
+import { getArticles, usedCategories } from '../../../../lib/news';
+
+/** One page per category that has published articles in this language */
+export async function getStaticPaths() {
+  return usedCategories(await getArticles('zh')).map((category) => ({ params: { category }, props: { category } }));
+}
+
+const { category } = Astro.props;
+---
+
+<NewsIndexPage locale="zh" category={category} />

@@ -54,8 +54,8 @@ Section keys match `src/i18n/health-insurance.ts`. Sections 1–14 below are gen
 - 中文: 服务 · 健康险
 
 **`hero.title`** (array = line breaks)
-- EN: `["Coverage that keeps care within reach."]`
-- 中文: `["让医疗照护，","始终触手可及。"]`
+- EN: `["Find a plan that fits your doctors and your budget."]` (was: Coverage that keeps care within reach. Changed 2026-11-29 to a call-to-action hook)
+- 中文: `["兼顾医生与预算，","找到合适的健康计划。"]` (was: 让医疗照护，始终触手可及。)
 
 **`hero.lead`**
 - EN: Individual and family plans, small business coverage and Medicare, compared side by side and explained in plain language, so you can choose with confidence.

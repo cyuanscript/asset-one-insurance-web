@@ -104,6 +104,17 @@ export type FaqCopy = {
   items: { q: string; a: string }[];
 };
 
+/**
+ * "Learn more" card (GuideCard.astro) linking to the Insights article that
+ * holds the detail kept off a service page. `slug` is the article's
+ * filename in src/content/news/{en,zh}/.
+ */
+export type GuideCopy = {
+  eyebrow: string;
+  title: string;
+  slug: string;
+};
+
 export type FitsCopy = {
   eyebrow: string;
   title: string;

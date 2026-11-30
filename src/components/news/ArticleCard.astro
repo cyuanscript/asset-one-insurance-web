@@ -174,6 +174,11 @@ const Heading = headingLevel;
     .article-card--feature .article-card__cover {
       height: 240px;
     }
+    /* The feature cover's desktop min-height (320px) would spill past the
+       240px frame and cover the meta line and headline */
+    .article-card--feature .article-card__cover :global(.cover) {
+      min-height: 0;
+    }
   }
 
   @media (max-width: 640px) {

@@ -1,4 +1,10 @@
 ---
+/**
+ * /insights/ and, with `category`, /insights/category/<category>/: the same
+ * page with the list narrowed to one topic. The filter row is plain links,
+ * so it works without JavaScript and each topic has its own shareable,
+ * indexable URL. It's hidden while only one category has articles.
+ */
 import Base from '../../layouts/Base.astro';
 import Header from '../Header.astro';
 import Footer from '../Footer.astro';
@@ -7,27 +13,61 @@ import ArticleCard from './ArticleCard.astro';
 import ClosingCta from '../service/ClosingCta.astro';
 import { newsCopy, readingMinutes } from '../../i18n/news';
 import { localePath, type Locale } from '../../i18n/content';
-import { getArticles } from '../../lib/news';
+import { getArticles, usedCategories } from '../../lib/news';
+import type { Category } from '../../lib/categories';
 
 interface Props {
   locale: Locale;
+  category?: Category;
 }
-const { locale } = Astro.props;
+const { locale, category } = Astro.props;
 const t = newsCopy[locale];
-const articles = await getArticles(locale);
+const all = await getArticles(locale);
+const topics = usedCategories(all);
+const articles = category ? all.filter((a) => a.data.category === category) : all;
 const [featured, ...rest] = articles;
+const listHref = (c?: Category) => localePath(locale, c ? `/insights/category/${c}/` : '/insights/') + '#articles';
+const countIn = (c: Category) => all.filter((a) => a.data.category === c).length;
+const filters = [
+  { label: t.filter.all, href: listHref(), current: !category, count: all.length },
+  ...topics.map((c) => ({ label: t.categories[c], href: listHref(c), current: c === category, count: countIn(c) })),
+];
+const pageTitle = category ? `${t.categories[category]} · ${t.meta.title}` : t.meta.title;
 const metaFor = (a: (typeof articles)[number]) =>
   `${t.categories[a.data.category]} · ${t.minRead(readingMinutes(a.body, locale))}`;
 ---
 
-<Base locale={locale} title={t.meta.title} description={t.meta.description}>
+<Base locale={locale} title={pageTitle} description={t.meta.description}>
   <Header locale={locale} />
   <main class="news-page" id="main">
     <BandHero eyebrow={t.hero.eyebrow} title={t.hero.title} lead={t.hero.lead} photo="hero" />
 
     <section class="section news-list" aria-labelledby="news-list-title">
       <div class="container">
-        <h2 class="visually-hidden" id="news-list-title">{t.listLabel}</h2>
+        <h2 class="visually-hidden" id="news-list-title">{category ? t.categories[category] : t.listLabel}</h2>
+        {
+          topics.length > 1 && (
+            <nav class="news-filter" aria-labelledby="news-filter-title" id="articles">
+              <p class="news-filter__title" id="news-filter-title">
+                <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+                  <path d="M2 4h12M4.5 8h7M7 12h2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+                </svg>
+                {t.filter.title}
+              </p>
+              <ul>
+                {filters.map((f) => (
+                  <li>
+                    <a class="news-filter__chip" href={f.href} aria-current={f.current ? 'page' : undefined}>
+                      <span>{f.label}</span>
+                      <span class="news-filter__count" aria-hidden="true">{f.count}</span>
+                      <span class="visually-hidden">{t.filter.count(f.count)}</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          )
+        }
         {
           featured && (
             <ArticleCard
@@ -70,6 +110,110 @@ const metaFor = (a: (typeof articles)[number]) =>
 </Base>
 
 <style>
+  /* The filter sits close under the hero (the list keeps the usual
+     section padding at the bottom) */
+  .news-list {
+    padding-top: clamp(32px, 5vw, 56px);
+  }
+
+  /* Filter toolbar: a label saying what the buttons do, then the topic
+     buttons with article counts, set off from the list by a hairline */
+  .news-filter {
+    display: flex;
+    align-items: center;
+    gap: 16px 24px;
+    margin-bottom: 40px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--hairline);
+    /* A filter link jumps here (#articles): land just below the fixed navbar */
+    scroll-margin-top: 104px;
+  }
+
+  .news-filter__title {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+    font: 700 13px/1.4 var(--sans);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--slate);
+  }
+
+  :lang(zh) .news-filter__title {
+    font-size: 14px;
+    letter-spacing: 0.04em;
+  }
+
+  .news-filter__title svg {
+    color: var(--deep-sky);
+  }
+
+  .news-filter ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .news-filter__chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 40px;
+    padding: 0 8px 0 18px;
+    border: 1px solid var(--hairline);
+    border-radius: 999px;
+    background: var(--white);
+    font: 600 14px/1 var(--sans);
+    color: var(--ink);
+    text-decoration: none;
+    transition:
+      border-color 200ms var(--ease-out),
+      color 200ms var(--ease-out),
+      background-color 200ms var(--ease-out);
+  }
+
+  .news-filter__chip:hover {
+    border-color: var(--deep-sky);
+    color: var(--deep-sky);
+  }
+
+  /* Count badge: tells the reader each button narrows the list to N articles */
+  .news-filter__count {
+    display: inline-grid;
+    place-items: center;
+    min-width: 24px;
+    height: 24px;
+    padding: 0 7px;
+    border-radius: 999px;
+    background: var(--pale-sky);
+    font: 700 12px/1 var(--sans);
+    font-variant-numeric: tabular-nums;
+    color: var(--deep-sky);
+    transition:
+      background-color 200ms var(--ease-out),
+      color 200ms var(--ease-out);
+  }
+
+  .news-filter__chip[aria-current='page'] {
+    border-color: var(--deep-sky);
+    background: var(--deep-sky);
+    color: var(--white);
+  }
+
+  .news-filter__chip[aria-current='page'] .news-filter__count {
+    background: rgba(255, 255, 255, 0.2);
+    color: var(--white);
+  }
+
+  .news-filter__chip:focus-visible {
+    outline: 2px solid var(--deep-sky);
+    outline-offset: 3px;
+  }
+
   .news-grid {
     display: grid;
     grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr));
@@ -94,6 +238,23 @@ const metaFor = (a: (typeof articles)[number]) =>
   }
 
   @media (max-width: 640px) {
+    .news-filter {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 12px;
+      margin-bottom: 24px;
+      padding-bottom: 20px;
+    }
+    .news-filter ul {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      margin-inline: -16px;
+      padding-inline: 16px;
+      scrollbar-width: none;
+    }
+    .news-filter__chip {
+      white-space: nowrap;
+    }
     .news-grid {
       grid-template-columns: 1fr;
       gap: 16px;

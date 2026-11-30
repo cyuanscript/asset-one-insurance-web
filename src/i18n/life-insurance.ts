@@ -20,7 +20,7 @@ const en = {
 
   hero: {
     eyebrow: 'Services · Life Insurance',
-    title: ['A steady plan for the people who count on you.'],
+    title: ['Find the right coverage for the people who count on you.'],
     lead: 'Term and permanent life insurance, compared across carriers and explained in plain language, so you can choose coverage that fits your family and your budget.',
     primary: 'Talk with us',
     secondary: 'Compare coverage types',
@@ -29,9 +29,10 @@ const en = {
   basics: {
     eyebrow: 'The basics',
     title: 'What life insurance is for',
+    // Kept to one paragraph; the longer explanation is in the Insights
+    // article (src/content/news/en/life-insurance-basics.md)
     body: [
-      'Life insurance pays a sum of money, called the death benefit, to the people you name when you pass away. Families use it to keep up with the mortgage, cover everyday costs, pay off debts, fund a child’s education or pass on an inheritance. Permanent policies also build cash value you can use while you’re living.',
-      'The right policy depends on how long others will rely on you, what you want the money to do, and what fits comfortably in your budget now and later. We start there, not with a product.',
+      'Life insurance pays a sum of money, called the death benefit, to the people you name when you pass away, so they can keep up with the mortgage, everyday costs and plans like a child’s education. The right policy depends on how long others will rely on you and what fits your budget, now and later. We start there, not with a product.',
     ],
     checklistTitle: 'It may be worth a look if…',
     checklist: [
@@ -215,31 +216,15 @@ const en = {
       'Survivorship life is a permanent policy, built on whole life or universal life, that covers two people.',
   },
 
-  riders: {
-    eyebrow: 'Riders',
-    title: 'Features you can add',
-    intro:
-      'Riders add features to a policy, sometimes at an extra cost. Availability and terms vary by carrier and state.',
-    items: [
-      {
-        name: 'Accelerated death benefit',
-        body: 'Lets you receive part of the death benefit early if you’re diagnosed with a qualifying terminal, chronic or critical illness.',
-      },
-      { name: 'Long-term care', body: 'Lets you use part of the death benefit to pay for qualifying long-term care.' },
-      {
-        name: 'Waiver of premium',
-        body: 'Keeps the policy in force without premiums if you become disabled and can’t work, as defined in the rider.',
-      },
-      {
-        name: 'Conversion',
-        body: 'Lets you change term coverage to permanent without new health questions, within the deadlines set in the policy.',
-      },
-      {
-        name: 'No-lapse guarantee',
-        body: 'For universal life policies: keeps coverage in force for a set period even if cash value runs low, as long as the rider’s premium requirements are met.',
-      },
-      { name: 'Child term', body: 'Adds a small amount of term coverage for your children to your own policy.' },
-    ],
+  /**
+   * Card linking to the Insights article that holds the detail moved off
+   * this page: the full basics, riders and the explainer FAQs.
+   * `slug` is the article's filename in src/content/news/{en,zh}/.
+   */
+  guide: {
+    eyebrow: 'Learn more',
+    title: 'Riders, taxes and cash value',
+    slug: 'life-insurance-basics',
   },
 
   business: {
@@ -337,20 +322,8 @@ const en = {
         a: 'Often, yes. Conditions such as high blood pressure, diabetes or a past cancer diagnosis are reviewed case by case, and insurers view them differently. That’s one reason comparing several carriers helps.',
       },
       {
-        q: 'Is indexed universal life the same as investing in the stock market?',
-        a: 'No. Your cash value isn’t invested in the market. The insurer credits interest based on how an index performs, within a cap and a floor, so you won’t receive all of a strong year’s gain and won’t be credited an index loss in a weak one. Policy charges still apply every year, and illustrations are projections, not promises.',
-      },
-      {
         q: 'I’m not a US citizen. Can I still apply?',
         a: 'Many insurers offer coverage to permanent residents and to many visa holders living in the US. Requirements vary by carrier, visa type and how long you’ve lived here, so we’ll check which options fit your situation.',
-      },
-      {
-        q: 'Is the death benefit taxed?',
-        a: 'Under current federal law, beneficiaries generally receive life insurance death benefits free of income tax, though there are exceptions, and estate tax may be a factor for larger estates. Please confirm your situation with a tax professional.',
-      },
-      {
-        q: 'Can I use the cash value while I’m alive?',
-        a: 'With permanent policies you can usually borrow against or withdraw from the cash value, for anything from college costs to retirement income. Loans accrue interest, and both loans and withdrawals reduce the cash value and death benefit. Tax treatment depends on how the policy is set up: a policy funded too quickly can become a modified endowment contract, and a policy that lapses with a loan outstanding can create a tax bill. We’ll walk through this before you rely on it.',
       },
       {
         q: 'Can I buy a policy for my child or grandchild?',
@@ -420,7 +393,7 @@ const zh: LifeInsuranceContent = {
 
   hero: {
     eyebrow: '服务 · 寿险',
-    title: ['为依靠您的家人，', '做一份稳妥的安排。'],
+    title: ['为依靠您的家人，', '找到合适的保障。'],
     lead: '定期与永久寿险，跨多家保险公司比较，用浅显的语言讲清楚，帮助您选择适合家庭和预算的保障。',
     primary: '联系我们',
     secondary: '比较保障类型',
@@ -430,8 +403,7 @@ const zh: LifeInsuranceContent = {
     eyebrow: '基础知识',
     title: '寿险的作用',
     body: [
-      '寿险会在您身故后，向您指定的受益人支付一笔钱，称为身故保险金。许多家庭用它继续偿还房贷、支付日常开支、还清债务、资助孩子的教育，或留下一笔遗产。永久寿险还会累积现金价值，您在世时也可以使用。',
-      '适合的保单取决于家人需要依靠您多久、您希望这笔钱发挥什么作用，以及现在和将来都能轻松负担的预算。我们从这些问题开始，而不是从产品开始。',
+      '寿险会在您身故后，向您指定的受益人支付一笔钱，称为身故保险金，帮助家人继续偿还房贷、支付日常开支，并完成孩子教育等规划。适合的保单取决于家人需要依靠您多久，以及现在和将来都能轻松负担的预算。我们从这些问题开始，而不是从产品开始。',
     ],
     checklistTitle: '如果符合以下情况，不妨了解一下……',
     checklist: [
@@ -593,21 +565,10 @@ const zh: LifeInsuranceContent = {
     footnote: '第二身故寿险属于永久寿险，以终身寿险或万能寿险为基础，同时为两个人提供保障。',
   },
 
-  riders: {
-    eyebrow: '附加条款',
-    title: '可附加的保障',
-    intro: '附加条款可以为保单增加功能，有些需要额外付费。是否提供及具体条款因保险公司和州而异。',
-    items: [
-      { name: '提前给付身故保险金', body: '若确诊符合条件的末期、慢性或重大疾病，可提前领取部分身故保险金。' },
-      { name: '长期护理', body: '可动用部分身故保险金支付符合条件的长期护理费用。' },
-      { name: '豁免保费', body: '若您因残疾无法工作（以条款定义为准），无需缴纳保费，保单继续有效。' },
-      { name: '转换权', body: '在保单规定的期限内，无需重新回答健康问题即可将定期保障转换为永久保障。' },
-      {
-        name: '不失效保证',
-        body: '适用于万能寿险：只要满足条款的缴费要求，即使现金价值不足，保障也能在约定期限内持续有效。',
-      },
-      { name: '子女定期保障', body: '在您的保单上为子女附加少量定期保障。' },
-    ],
+  guide: {
+    eyebrow: '延伸阅读',
+    title: '附加条款、税务与现金价值',
+    slug: 'life-insurance-basics',
   },
 
   business: {
@@ -691,20 +652,8 @@ const zh: LifeInsuranceContent = {
         a: '很多情况下可以。高血压、糖尿病或癌症病史等情况会逐案评估，而且不同保险公司的标准不同。这也是比较多家保险公司的意义之一。',
       },
       {
-        q: '指数型万能寿险等于投资股市吗？',
-        a: '不是。您的现金价值并没有投入股市。保险公司参照指数的表现计入利息，并设有上限和保底：表现好的年份，您拿不到全部涨幅；表现差的年份，也不会计入指数亏损。保单费用每年照常扣除，保单演示只是预测，并非承诺。',
-      },
-      {
         q: '我不是美国公民，也能投保吗？',
         a: '许多保险公司为永久居民和不少在美持签证居住的人士提供保障。具体要求因保险公司、签证类型和在美居住时间而异，我们会帮您确认适合的选择。',
-      },
-      {
-        q: '身故保险金需要缴税吗？',
-        a: '根据现行联邦法律，受益人领取的寿险身故保险金一般无需缴纳所得税，但也有例外；对于较大的遗产，遗产税可能需要考虑。请向税务专业人士确认您的具体情况。',
-      },
-      {
-        q: '在世时可以使用现金价值吗？',
-        a: '永久保单通常可以用现金价值贷款或部分提取，可用于从大学学费到退休收入等各种用途。贷款会产生利息，贷款和提取都会减少现金价值和身故保险金。税务处理取决于保单的设计：缴费过快的保单可能成为修正型储蓄合同（MEC）；保单在贷款未还清时失效，也可能产生税款。在您依赖这笔钱之前，我们会和您一起把这些讲清楚。',
       },
       {
         q: '可以为子女或孙辈投保吗？',
