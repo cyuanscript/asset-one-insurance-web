@@ -24,10 +24,13 @@ const { Content } = await article.render();
 const minutes = readingMinutes(article.body, locale);
 const category = t.categories[article.data.category];
 
-// More articles: the next three in reading order, wrapping around
+// More articles: three others, same category first (the next ones in its
+// reading order, wrapping around), then the others
 const all = await getArticles(locale);
 const at = all.findIndex((a) => a.urlSlug === article.urlSlug);
-const more = [1, 2, 3].map((k) => all[(at + k) % all.length]).filter((a) => a.urlSlug !== article.urlSlug);
+const others = all.map((_, k) => all[(at + 1 + k) % all.length]).slice(0, -1);
+const sameCategory = (a: Article) => a.data.category === article.data.category;
+const more = [...others.filter(sameCategory), ...others.filter((a) => !sameCategory(a))].slice(0, 3);
 
 const cover = article.data.cover;
 
@@ -226,6 +229,69 @@ const jsonLd = {
     font-size: 19px;
   }
 
+  /* Section headings, lists and links (longer guides use these; the
+     short tax articles are plain paragraphs) */
+  .prose :global(h2) {
+    margin-top: 2.2em;
+    font: 400 clamp(26px, 2.6vw, 32px) / 1.25 var(--serif);
+    color: var(--ink);
+    scroll-margin-top: 96px;
+  }
+
+  .prose :global(h3) {
+    margin-top: 1.8em;
+    font: 700 19px/1.4 var(--sans);
+    color: var(--ink);
+  }
+
+  .prose :global(h2 + p),
+  .prose :global(h3 + p),
+  .prose :global(h2 + h3) {
+    margin-top: 0.7em;
+  }
+
+  :lang(zh) .prose :global(h2) {
+    line-height: 1.45;
+  }
+
+  .prose :global(ul) {
+    margin: 1.2em 0 0;
+    padding-left: 1.2em;
+  }
+
+  .prose :global(li) {
+    margin-top: 0.7em;
+    padding-left: 0.3em;
+    font-size: 19px;
+    line-height: 1.7;
+    color: #26313b;
+  }
+
+  .prose :global(li::marker) {
+    color: var(--scarlet);
+  }
+
+  :lang(zh) .prose :global(li) {
+    font-size: 18px;
+    line-height: 1.9;
+  }
+
+  .prose :global(strong) {
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .prose :global(a) {
+    color: var(--deep-sky);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-thickness: 1px;
+  }
+
+  .prose :global(a:hover) {
+    text-decoration-thickness: 2px;
+  }
+
   /* Pull quote */
   .prose :global(blockquote) {
     position: relative;
@@ -256,7 +322,9 @@ const jsonLd = {
 
   @media (max-width: 640px) {
     .prose :global(p),
-    :lang(zh) .prose :global(p) {
+    :lang(zh) .prose :global(p),
+    .prose :global(li),
+    :lang(zh) .prose :global(li) {
       font-size: 17px;
     }
     .prose > :global(p:first-child),

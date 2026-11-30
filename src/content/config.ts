@@ -9,6 +9,7 @@
  * the build instead of breaking the live page.
  */
 import { defineCollection, z } from 'astro:content';
+import { CATEGORIES } from '../lib/categories';
 
 const news = defineCollection({
   type: 'content',
@@ -16,9 +17,12 @@ const news = defineCollection({
     title: z.string(),
     /** Standfirst under the headline; also the meta description */
     dek: z.string(),
-    /** Key into newsCopy.categories (src/i18n/news.ts) */
-    category: z.enum(['us-tax-basics']),
-    /** Reading order (1 = first) and the numeral on the article cover */
+    /** One of CATEGORIES (src/lib/categories.ts); label in newsCopy.categories */
+    category: z.enum(CATEGORIES),
+    /**
+     * Reading order within its category (1 = first), and the numeral on the
+     * article cover. Each category counts from 1, so a series reads 01, 02…
+     */
     order: z.number().int().positive(),
     /** Real publication date only. Leave out until confirmed; no date is shown */
     date: z.coerce.date().optional(),

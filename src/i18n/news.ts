@@ -7,6 +7,7 @@
  */
 import type { Locale } from './content';
 import type { CtaCopy } from './service-types';
+import type { Category } from '../lib/categories';
 
 const en = {
   meta: {
@@ -31,7 +32,17 @@ const en = {
   minRead: (n: number) => `${n} min read`,
   categories: {
     'us-tax-basics': 'U.S. Tax Basics',
-  } as Record<string, string>,
+    'life-insurance': 'Life Insurance',
+    'health-insurance': 'Health Insurance',
+    annuities: 'Annuities',
+  } satisfies Record<Category, string>,
+  /** Category filter row on /insights/ */
+  filter: {
+    title: 'Browse by topic',
+    all: 'All',
+    /** Read out after each button's name (the visible count is a badge) */
+    count: (n: number) => `, ${n} ${n === 1 ? 'article' : 'articles'}`,
+  },
   breadcrumb: 'Insights',
   allArticles: 'All articles',
   moreTitle: 'More articles',
@@ -69,6 +80,14 @@ const zh: NewsCopy = {
   minRead: (n: number) => `约${n}分钟`,
   categories: {
     'us-tax-basics': '美国税务基础',
+    'life-insurance': '寿险',
+    'health-insurance': '健康险',
+    annuities: '年金',
+  },
+  filter: {
+    title: '按主题浏览',
+    all: '全部',
+    count: (n: number) => `，${n}篇文章`,
   },
   breadcrumb: '洞察',
   allArticles: '全部文章',

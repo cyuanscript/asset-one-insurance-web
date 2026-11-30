@@ -1,0 +1,70 @@
+---
+/**
+ * "Learn more" band on a service page: one Insights article shown as the
+ * wide featured card, linking to the detail moved off the page (basics in
+ * full, riders, explainer FAQs). Renders nothing if the article is missing
+ * or still a draft, so the page never links to a 404.
+ */
+import ArticleCard from '../news/ArticleCard.astro';
+import { newsCopy, readingMinutes } from '../../i18n/news';
+import { localePath, type Locale } from '../../i18n/content';
+import { getArticle } from '../../lib/news';
+
+export type GuideCopy = { eyebrow: string; title: string; slug: string };
+
+interface Props {
+  locale: Locale;
+  t: GuideCopy;
+}
+const { locale, t } = Astro.props;
+const n = newsCopy[locale];
+const article = await getArticle(locale, t.slug);
+---
+
+{
+  article && (
+    <section class="section section--white guide" aria-labelledby="guide-title" id="learn-more">
+      <div class="container">
+        <div class="guide__head" data-reveal>
+          <p class="eyebrow">{t.eyebrow}</p>
+          <h2 class="h2 guide__title" id="guide-title">{t.title}</h2>
+        </div>
+        <ArticleCard
+          feature
+          headingLevel="h3"
+          href={localePath(locale, `/insights/${article.urlSlug}/`)}
+          number={article.data.order}
+          cover={article.data.cover}
+          title={article.data.title}
+          dek={article.data.dek}
+          meta={`${n.breadcrumb} · ${n.minRead(readingMinutes(article.body, locale))}`}
+          more={n.readArticle}
+        />
+      </div>
+    </section>
+  )
+}
+
+<style>
+  .guide__head {
+    margin-bottom: 32px;
+  }
+
+  .guide__title {
+    margin-top: 20px;
+  }
+
+  /* A shorter photo than on /insights/, so the band stays compact
+     (side-by-side layout only; stacked, ArticleCard sets the height) */
+  @media (min-width: 901px) {
+    .guide :global(.article-card--feature .cover--feature) {
+      min-height: 280px;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .guide__head {
+      margin-bottom: 20px;
+    }
+  }
+</style>

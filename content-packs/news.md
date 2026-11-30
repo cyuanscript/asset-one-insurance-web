@@ -15,8 +15,8 @@
 ```yaml
 title: "Headline"
 dek: "One- or two-sentence standfirst. Also the meta description."
-category: us-tax-basics      # add new categories in config.ts and news.ts
-order: 6                     # reading order; also the big numeral on the cover
+category: us-tax-basics      # us-tax-basics | life-insurance | health-insurance | annuities
+order: 6                     # reading order within its category; also the numeral on the cover
 date: 2026-11-20             # optional: real publication date only
 author: "Name"               # optional: leave out rather than invent
 cover:                       # optional cover photo (cards + top of the article)
@@ -27,7 +27,14 @@ disclaimer: "The article's own note"
 draft: false
 ```
 
-3. Body: plain paragraphs. A line starting with `> ` becomes a pull quote.
+3. Body: plain paragraphs. A line starting with `> ` becomes a pull quote. Longer guides can also use `## ` / `### ` headings, `- ` bullet lists, **bold** and [links](/services/life-insurance/) (Chinese links start with `/zh/`).
+
+## Categories and the filter
+
+- The list lives in `src/lib/categories.ts` (order = order of the filter buttons and of the article list). Labels are in `src/i18n/news.ts → categories`. To add one, add the key there and a label in both languages.
+- `/insights/` shows a filter row (All + one button per category) once two or more categories have articles. Each button is a real page, `/insights/category/<key>/` (and `/zh/…`), so a topic can be linked to and indexed.
+- `order` counts from 1 within each category, so each series numbers 01, 02… on its own.
+- Under an article, "More articles" shows the same category first.
 
 ## Articles
 
@@ -38,6 +45,14 @@ draft: false
 | 3 | `fatca-fbar-disclosure` | The Forms That Turn Your Bank Account Into a Disclosure | 那些让您的银行账户“被看见”的申报表 | 2 min |
 | 4 | `crs-vs-fatca` | China Is Already Telling the IRS What You Told Your Bank | 您告诉中国银行的信息，可能已经转告了美国国税局 | 2 min |
 | 5 | `pfic-tax-trap` | The Ordinary Mutual Fund That Becomes a Tax Trap | 一只普通基金，如何变成一个税务陷阱 | 2 min |
+
+### Life Insurance
+
+| # | Slug | English title | 中文标题 | Reading time (calculated) |
+|---|---|---|---|---|
+| 1 | `life-insurance-basics` | Life Insurance, Explained in Plain Language | 用浅显的语言，把寿险讲清楚 | 3 min |
+
+Added 2026-11-29. Built from copy moved off `/services/life-insurance/` to keep that page short: the full "What life insurance is for" text, the Riders section, and three explainer FAQs (IUL vs. the market, tax on the death benefit, using cash value). The wording is the page's existing (already reviewed) copy; new are only the sentence on term vs. permanent and the closing paragraph linking back to the service page. The service page links here from a "Learn more" card (`src/components/service/GuideCard.astro`, copy in `life-insurance.ts → guide`). Cover photo: a reuse of the homepage "family" photo (`family-drawing-living-room.jpg`) until a briefed shot exists.
 
 ## What changed from the source files
 
