@@ -71,7 +71,7 @@ const photoSlots = {
   // (photo-originals/pexels-shkrabaanthony-5816285.jpg); the portrait web copy is too narrow for a full-width band
   processHero: { src: '/images/advisor-client-financial-review-wide.jpg', caption: 'Advisor walking a client through financial charts at a table', position: '50% 35%' },
   // Our Process page: photo beside the "Get started" intro
-  processIntro: { src: '/images/advisor-senior-couple-home-consultation.jpg', caption: 'Advisor smiling as he walks an older couple through paperwork at their dining table', position: '50% 40%' },
+  processIntro: { src: '/images/couple-meeting-advisor.jpg', caption: 'Smiling couple talking with an advisor holding a clipboard', position: '40% 30%' },
 
   // About page: photo beside the intro, and team portraits (public/images/team/<first-last>.jpg)
   aboutIntro: { src: '/images/business-handshake.jpg', caption: 'Close-up of two people in suits shaking hands', position: '45% 50%' },
