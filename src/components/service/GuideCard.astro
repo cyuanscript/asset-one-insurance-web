@@ -9,8 +9,7 @@ import ArticleCard from '../news/ArticleCard.astro';
 import { newsCopy, readingMinutes } from '../../i18n/news';
 import { localePath, type Locale } from '../../i18n/content';
 import { getArticle } from '../../lib/news';
-
-export type GuideCopy = { eyebrow: string; title: string; slug: string };
+import type { GuideCopy } from '../../i18n/service-types';
 
 interface Props {
   locale: Locale;

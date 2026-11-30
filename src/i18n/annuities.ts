@@ -13,8 +13,8 @@ import type {
   CtaCopy,
   DisclosuresCopy,
   FaqCopy,
-  FeatureGridCopy,
   FitsCopy,
+  GuideCopy,
   HeroCopy,
   ProcessCopy,
   ProcessDetail,
@@ -27,7 +27,7 @@ type AnnuitiesContent = {
   basics: BasicsCopy;
   types: TypesCopy;
   compare: CompareCopy;
-  features: FeatureGridCopy;
+  guide: GuideCopy;
   process: ProcessCopy;
   processDetails: ProcessDetail[];
   faq: FaqCopy;
@@ -54,9 +54,10 @@ const en: AnnuitiesContent = {
   basics: {
     eyebrow: 'The basics',
     title: 'What an annuity is for',
+    // Kept to one paragraph; the longer explanation is in the Insights
+    // article (src/content/news/en/annuities-basics.md)
     body: [
-      'An annuity is a contract with an insurance company. You pay in a lump sum or over time, and the insurer agrees to grow that money, pay it back as income, or both, on the terms set in the contract. Many people use one to turn part of their savings into income that lasts as long as they do.',
-      'An annuity is an insurance contract, not a bank deposit. It suits money you won’t need for several years, and works best alongside Social Security, a 401(k) or IRA and other savings, not in place of them.',
+      'An annuity is a contract with an insurance company: you pay in, and the insurer grows that money, pays it back as income, or both. Many people use one to turn part of their savings into income that lasts as long as they do, alongside Social Security, a 401(k) or IRA and other savings, not in place of them.',
     ],
     checklistTitle: 'It may be worth a look if…',
     checklist: [
@@ -206,37 +207,12 @@ const en: AnnuitiesContent = {
     footnote: 'Rates, caps, terms and surrender periods vary by insurer and change over time.',
   },
 
-  features: {
-    eyebrow: 'Good to know',
-    title: 'Features worth understanding',
-    intro:
-      'These come up in almost every annuity conversation. Availability and terms vary by insurer and state.',
-    items: [
-      {
-        name: 'Lifetime income rider',
-        body: 'An optional rider on many indexed annuities that pays income for life once withdrawals begin, even if the account value later runs out. It has an annual fee.',
-      },
-      {
-        name: 'Payout options',
-        body: 'Income can be paid for your life only, for life with a guaranteed minimum period, for two lives (joint and survivor) or for a set number of years.',
-      },
-      {
-        name: 'Free withdrawals',
-        body: 'Many contracts let you take out part of the value each year, often up to 10%, without a surrender charge.',
-      },
-      {
-        name: 'Surrender charges',
-        body: 'Taking out more than the free amount in the early years costs a charge that steps down each year, usually to zero by the end of the surrender period.',
-      },
-      {
-        name: 'Death benefit',
-        body: 'If you pass away before income begins, the remaining value generally goes to the beneficiaries you name.',
-      },
-      {
-        name: '1035 exchange',
-        body: 'An existing annuity or life policy can often be moved into a new annuity without current tax. A new surrender period usually starts, so we compare carefully first.',
-      },
-    ],
+  // Card to the Insights article that now holds the "Features worth
+  // understanding" grid and the explainer FAQs
+  guide: {
+    eyebrow: 'Learn more',
+    title: 'Features, taxes and payouts',
+    slug: 'annuities-basics',
   },
 
   process: {
@@ -310,24 +286,8 @@ const en: AnnuitiesContent = {
         a: 'Annuity guarantees are backed by the financial strength and claims-paying ability of the insurer. Annuities aren’t bank deposits and aren’t FDIC-insured. State guaranty associations may offer limited protection if an insurer fails, but that shouldn’t be a reason to buy. We’ll show you each insurer’s ratings from independent agencies.',
       },
       {
-        q: 'Can I lose money in a fixed indexed annuity?',
-        a: 'Index losses aren’t credited to your account, so a down year typically credits zero rather than a loss. But surrender charges, rider fees, market value adjustments and early withdrawals can still reduce what you receive, especially in the first years.',
-      },
-      {
-        q: 'How is a MYGA different from a CD?',
-        a: 'Both can pay a set rate for a set term. A CD is a bank deposit with FDIC insurance, and its interest is taxed each year. A MYGA is an insurance contract: not FDIC-insured, with tax deferred until you withdraw, and surrender charges for early access. Rates on both change, so we compare them side by side.',
-      },
-      {
-        q: 'How are annuities taxed?',
-        a: 'Growth inside an annuity is generally tax-deferred, then taxed as ordinary income when withdrawn. Taxable withdrawals before age 59½ may also face a 10% federal additional tax, with some exceptions. With an immediate annuity bought with after-tax money, part of each payment is usually a tax-free return of what you paid in. Please confirm your situation with a tax professional.',
-      },
-      {
         q: 'Can I move my 401(k) or IRA into an annuity?',
         a: 'Often, yes, through a direct rollover or transfer that keeps the money tax-deferred. An annuity inside an IRA follows IRA rules, including required minimum distributions. We’ll check whether it makes sense compared with leaving the money where it is.',
-      },
-      {
-        q: 'What happens to my annuity when I die?',
-        a: 'Before income starts, the remaining value generally goes to your named beneficiaries. After income starts, it depends on the payout option you chose: life-only payments stop, while period-certain and joint payouts can continue to a beneficiary or spouse.',
       },
       {
         // CONFIRM: compensation model and any fees
@@ -393,8 +353,7 @@ const zh: AnnuitiesContent = {
     eyebrow: '基础知识',
     title: '年金的作用',
     body: [
-      '年金是您与保险公司签订的一份合同。您一次性或分期存入资金，保险公司按照合同约定让这笔钱增值、以收入的形式返还给您，或两者兼有。许多人用年金把一部分储蓄转化为与寿命一样长久的收入。',
-      '年金是保险合同，不是银行存款。它适合放置几年内用不到的资金，最好与社会安全福利（Social Security）、401(k)或IRA以及其他储蓄搭配使用，而不是取而代之。',
+      '年金是您与保险公司签订的合同：您存入资金，保险公司让这笔钱增值、以收入的形式返还给您，或两者兼有。许多人用年金把一部分储蓄转化为与寿命一样长久的收入，与社会安全福利（Social Security）、401(k)或IRA以及其他储蓄搭配使用，而不是取而代之。',
     ],
     checklistTitle: '如果符合以下情况，不妨了解一下……',
     checklist: [
@@ -536,36 +495,10 @@ const zh: AnnuitiesContent = {
     footnote: '利率、上限、期限及退保期因保险公司而异，并会随时间调整。',
   },
 
-  features: {
-    eyebrow: '值得了解',
-    title: '需要了解的几项功能',
-    intro: '几乎每一次关于年金的讨论都会谈到这些。是否提供及具体条款因保险公司和州而异。',
-    items: [
-      {
-        name: '终身收入附加条款',
-        body: '许多指数型年金可选的附加条款：开始提取后可终身领取收入，即使账户价值日后用尽也不受影响。每年需支付费用。',
-      },
-      {
-        name: '给付方式',
-        body: '收入可以仅按您的寿命给付、终身给付并保证最低期限、按两人寿命给付（夫妻联合给付），或按约定年数给付。',
-      },
-      {
-        name: '免费提取',
-        body: '许多合同允许每年提取一部分价值（通常最多10%），无需支付退保费用。',
-      },
-      {
-        name: '退保费用',
-        body: '前几年提取超过免费额度的部分需支付退保费用，费率逐年递减，通常在退保期结束时降为零。',
-      },
-      {
-        name: '身故给付',
-        body: '若您在开始领取收入前身故，剩余价值一般会给付给您指定的受益人。',
-      },
-      {
-        name: '1035免税交换',
-        body: '现有的年金或寿险保单通常可以转入新的年金，而无需当期缴税。新合同通常会重新开始计算退保期，因此我们会先仔细比较。',
-      },
-    ],
+  guide: {
+    eyebrow: '延伸阅读',
+    title: '功能、税务与给付方式',
+    slug: 'annuities-basics',
   },
 
   process: {
@@ -638,24 +571,8 @@ const zh: AnnuitiesContent = {
         a: '年金的各项保证取决于保险公司的财务实力和理赔能力。年金不是银行存款，不受FDIC保障。若保险公司破产，各州的保险保障协会可能提供有限的保障，但这不应成为购买的理由。我们会为您展示各家保险公司由独立评级机构给出的评级。',
       },
       {
-        q: '固定指数型年金会亏钱吗？',
-        a: '指数下跌不会计入您的账户，因此行情不好的年份通常计入零，而不是亏损。但退保费用、附加条款费用、市值调整以及提前提取，仍可能减少您实际拿到的金额，尤其是在最初几年。',
-      },
-      {
-        q: '多年期保证年金和定期存单（CD）有什么不同？',
-        a: '两者都可以在约定期限内提供固定利率。定期存单是银行存款，受FDIC保障，利息每年都要缴税。多年期保证年金是保险合同，不受FDIC保障，税款递延至提取时缴纳，提前动用需支付退保费用。两者的利率都会变动，所以我们会并排比较。',
-      },
-      {
-        q: '年金如何纳税？',
-        a: '年金内的增值一般可以税收递延，提取时按普通收入纳税。59½岁前提取应税部分，可能还需额外缴纳10%的联邦附加税，但有一些例外。用税后资金购买的即期年金，每笔给付中通常有一部分属于免税的本金返还。具体情况请向税务专业人士确认。',
-      },
-      {
         q: '可以把401(k)或IRA转入年金吗？',
         a: '通常可以，通过直接转存或转账，资金仍可保持税收递延。IRA中的年金需遵守IRA的规定，包括最低强制提取额。我们会帮您比较，看看转入是否比维持现状更合适。',
-      },
-      {
-        q: '我身故后年金怎么处理？',
-        a: '在开始领取收入之前，剩余价值一般给付给您指定的受益人。开始领取之后，则取决于您选择的给付方式：仅按寿命给付的在身故后停止；保证期限给付和夫妻联合给付则可以继续支付给受益人或配偶。',
       },
       {
         q: '你们如何获得报酬？',

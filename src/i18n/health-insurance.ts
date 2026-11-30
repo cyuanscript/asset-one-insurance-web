@@ -15,6 +15,7 @@ import type {
   DisclosuresCopy,
   FaqCopy,
   FeatureGridCopy,
+  GuideCopy,
   HeroCopy,
   ProcessCopy,
   ProcessDetail,
@@ -35,6 +36,7 @@ type HealthContent = {
   hero: HeroCopy;
   basics: BasicsCopy;
   types: TypesCopy;
+  guide: GuideCopy;
   terms: FeatureGridCopy;
   costs: CostSharingCopy;
   compare: CompareCopy;
@@ -65,9 +67,10 @@ const en: HealthContent = {
   basics: {
     eyebrow: 'The basics',
     title: 'What health insurance is for',
+    // Kept to one paragraph; the longer explanation is in the Insights
+    // article (src/content/news/en/health-insurance-basics.md)
     body: [
-      'Health insurance helps pay for doctor visits, hospital stays, prescriptions and preventive care, and puts a ceiling on how much a serious illness or injury can cost you in a year. It protects your health and your savings at the same time.',
-      'The right plan depends on the doctors you want to keep, the prescriptions you take, how often you expect to need care, and whether you’d rather pay more each month or more when you use care. We start with those questions.',
+      'Health insurance helps pay for doctor visits, hospital stays, prescriptions and preventive care, and puts a ceiling on how much a serious illness or injury can cost you in a year. The right plan depends on your doctors, your prescriptions and how you’d like to balance monthly costs against costs when you use care. We start with those questions.',
     ],
     checklistTitle: 'It may be worth a look if…',
     checklist: [
@@ -156,6 +159,16 @@ const en: HealthContent = {
     ],
   },
 
+  // Card to the Insights article that now carries Plain terms, the cost
+  // sharing explanation (as text) and the enrollment windows
+  guide: {
+    eyebrow: 'Learn more',
+    title: 'Plan terms, costs and enrollment dates',
+    slug: 'health-insurance-basics',
+  },
+
+  // Archived from the page; the same text now lives in the Insights
+  // article. Kept here for the CostSharing chart, should it come back.
   terms: {
     eyebrow: 'Plain terms',
     title: 'The words that decide what you pay',
@@ -345,10 +358,6 @@ const en: HealthContent = {
         a: 'Often, yes, if they’re in the plan’s network. We check your doctors, clinics and hospitals against each plan before you choose.',
       },
       {
-        q: 'What’s the difference between an HMO and a PPO?',
-        a: 'An HMO usually asks you to use doctors in its network and get referrals to see specialists, in return for lower costs. A PPO lets you see providers outside the network, at a higher cost. An EPO sits in between: no referrals, but generally no coverage outside the network except emergencies.',
-      },
-      {
         q: 'I’m turning 65 but still working. Do I need Medicare?',
         a: 'It depends on the size of your employer and your coverage there. Some people can delay Part B without a penalty while covered by an employer plan based on current work; others need to enroll. We’ll help you check before your window closes.',
       },
@@ -410,8 +419,7 @@ const zh: HealthContent = {
     eyebrow: '基础知识',
     title: '健康险的作用',
     body: [
-      '健康险帮助支付看诊、住院、处方药和预防保健的费用，并为一年内重大疾病或意外可能带来的花费设定上限。它守护的既是您的健康，也是您的积蓄。',
-      '适合的计划取决于您想继续看哪些医生、正在服用哪些药物、预计多久需要一次医疗服务，以及您更愿意每月多付保费，还是在看病时多付费用。我们从这些问题开始。',
+      '健康险帮助支付看诊、住院、处方药和预防保健的费用，并为一年内重大疾病或意外可能带来的花费设定上限。适合的计划取决于您的医生、您服用的药物，以及您希望如何在每月保费和看病时的费用之间取得平衡。我们从这些问题开始。',
     ],
     checklistTitle: '如果符合以下情况，不妨了解一下……',
     checklist: [
@@ -493,6 +501,12 @@ const zh: HealthContent = {
         weigh: '月保费通常较高；日后更换时可能需要回答健康问题。',
       },
     ],
+  },
+
+  guide: {
+    eyebrow: '延伸阅读',
+    title: '计划术语、费用分担与投保时间',
+    slug: 'health-insurance-basics',
   },
 
   terms: {
@@ -670,10 +684,6 @@ const zh: HealthContent = {
       {
         q: '我可以继续看原来的医生吗？',
         a: '如果他们在计划的医疗网络内，通常可以。在您做决定之前，我们会逐一核对您的医生、诊所和医院是否在各个计划的网络中。',
-      },
-      {
-        q: 'HMO 和 PPO 有什么区别？',
-        a: 'HMO 通常要求您在网络内就医，看专科医生需要转诊，换来的是较低的费用。PPO 允许您在网络外就医，但费用较高。EPO 介于两者之间：无需转诊，但除急诊外，网络外一般不予承保。',
       },
       {
         q: '我快65岁了，但还在工作，需要参加 Medicare 吗？',

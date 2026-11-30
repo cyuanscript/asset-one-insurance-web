@@ -54,6 +54,24 @@ draft: false
 
 Added 2026-11-29. Built from copy moved off `/services/life-insurance/` to keep that page short: the full "What life insurance is for" text, the Riders section, and three explainer FAQs (IUL vs. the market, tax on the death benefit, using cash value). The wording is the page's existing (already reviewed) copy; new are only the sentence on term vs. permanent and the closing paragraph linking back to the service page. The service page links here from a "Learn more" card (`src/components/service/GuideCard.astro`, copy in `life-insurance.ts → guide`). Cover photo: a reuse of the homepage "family" photo (`family-drawing-living-room.jpg`) until a briefed shot exists.
 
+### Health Insurance
+
+| # | Slug | English title | 中文标题 | Reading time (calculated) |
+|---|---|---|---|---|
+| 1 | `health-insurance-basics` | Health Insurance, Explained in Plain Language | 用浅显的语言，把健康险讲清楚 | 3 min |
+
+Added 2026-11-29. Built from `/services/health-insurance/`: the full basics text, plus the archived Plain terms, cost-sharing (the chart's wording, as text: articles can't hold charts) and When you can enroll sections, and the HMO vs. PPO FAQ. **The enrollment rules still need confirming** (services-health-insurance.md, open questions 1–3). Cover photo: reuse of `mother-daughter-reading-park.jpg` until a briefed shot exists.
+
+### Annuities
+
+| # | Slug | English title | 中文标题 | Reading time (calculated) |
+|---|---|---|---|---|
+| 1 | `annuities-basics` | Annuities, Explained in Plain Language | 用浅显的语言，把年金讲清楚 | 3 min |
+
+Added 2026-11-29. Built from `/services/annuities/`: the full basics text, Features worth understanding, and four explainer FAQs (FIA losses, MYGA vs. CD, taxes, what happens at death). Cover photo: `advisor-senior-couple-home-consultation.jpg` (in public/images, not used elsewhere) until a briefed shot exists.
+
+All three service-page articles reuse each page's existing copy; new wording is limited to the closing "Comparing your options" paragraph and each article's note. **The Chinese of those new lines needs a native review.**
+
 ## What changed from the source files
 
 | Change | Why |
