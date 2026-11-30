@@ -20,7 +20,7 @@ const en = {
 
   hero: {
     eyebrow: 'Services · Life Insurance',
-    title: ['A steady plan for the people who count on you.'],
+    title: ['Find the right coverage for the people who count on you.'],
     lead: 'Term and permanent life insurance, compared across carriers and explained in plain language, so you can choose coverage that fits your family and your budget.',
     primary: 'Talk with us',
     secondary: 'Compare coverage types',
@@ -393,7 +393,7 @@ const zh: LifeInsuranceContent = {
 
   hero: {
     eyebrow: '服务 · 寿险',
-    title: ['为依靠您的家人，', '做一份稳妥的安排。'],
+    title: ['为依靠您的家人，', '找到合适的保障。'],
     lead: '定期与永久寿险，跨多家保险公司比较，用浅显的语言讲清楚，帮助您选择适合家庭和预算的保障。',
     primary: '联系我们',
     secondary: '比较保障类型',

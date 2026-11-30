@@ -45,7 +45,7 @@ const en: AnnuitiesContent = {
 
   hero: {
     eyebrow: 'Services · Annuities',
-    title: ['Savings that become income you can plan around.'],
+    title: ['Turn your savings into income you can plan around.'],
     lead: 'Fixed, fixed indexed and immediate annuities, compared across carriers and explained in plain language, so part of your savings can work as steady retirement income.',
     primary: 'Talk with us',
     secondary: 'Compare annuity types',
@@ -343,7 +343,7 @@ const zh: AnnuitiesContent = {
 
   hero: {
     eyebrow: '服务 · 年金',
-    title: ['让储蓄成为', '可以规划的收入。'],
+    title: ['把储蓄变成', '可以规划的收入。'],
     lead: '多年期保证年金、固定指数型年金与即期年金，跨多家保险公司比较，用浅显的语言讲清楚，让您的一部分储蓄化为稳定的退休收入。',
     primary: '联系我们',
     secondary: '比较年金类型',

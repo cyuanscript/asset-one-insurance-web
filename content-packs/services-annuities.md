@@ -54,8 +54,8 @@ Section keys (e.g. `hero.title`) match `src/i18n/annuities.ts`. Sections 1–12 
 - 中文: 服务 · 年金
 
 **`hero.title`** (array = line breaks)
-- EN: `["Savings that become income you can plan around."]`
-- 中文: `["让储蓄成为","可以规划的收入。"]`
+- EN: `["Turn your savings into income you can plan around."]` (was: Savings that become income you can plan around. Changed 2026-11-29 to a call-to-action hook)
+- 中文: `["把储蓄变成","可以规划的收入。"]` (was: 让储蓄成为可以规划的收入。)
 
 **`hero.lead`**
 - EN: Fixed, fixed indexed and immediate annuities, compared across carriers and explained in plain language, so part of your savings can work as steady retirement income.

@@ -59,8 +59,8 @@ From the client review: thorough, but too much on one page.
 - 中文: 服务 · 寿险
 
 **`hero.title`** (array = line breaks, as on the homepage)
-- EN: `['A steady plan for the people who count on you.']`
-- 中文: `['为依靠您的家人，', '做一份稳妥的安排。']`
+- EN: `['Find the right coverage for the people who count on you.']` (was: A steady plan for the people who count on you. Changed 2026-11-29 to a call-to-action hook)
+- 中文: `['为依靠您的家人，', '找到合适的保障。']` (was: 为依靠您的家人，做一份稳妥的安排。)
 
 **`hero.lead`**
 - EN: Term and permanent life insurance, compared across carriers and explained in plain language, so you can choose coverage that fits your family and your budget.

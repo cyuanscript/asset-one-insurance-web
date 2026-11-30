@@ -58,7 +58,7 @@ const en: HealthContent = {
 
   hero: {
     eyebrow: 'Services · Health Insurance',
-    title: ['Coverage that keeps care within reach.'],
+    title: ['Find a plan that fits your doctors and your budget.'],
     lead: 'Individual and family plans, small business coverage and Medicare, compared side by side and explained in plain language, so you can choose with confidence.',
     primary: 'Talk with us',
     secondary: 'Compare plan options',
@@ -409,7 +409,7 @@ const zh: HealthContent = {
 
   hero: {
     eyebrow: '服务 · 健康险',
-    title: ['让医疗照护，', '始终触手可及。'],
+    title: ['兼顾医生与预算，', '找到合适的健康计划。'],
     lead: '个人与家庭计划、小企业团体保险及联邦医疗保险（Medicare），并排比较，用浅显的语言讲清楚，让您安心选择。',
     primary: '联系我们',
     secondary: '比较计划类型',
